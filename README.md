@@ -104,7 +104,3 @@ The primal-dual interior point method solves the structural optimization LP:
 - **Constraints**: Equilibrium equations at each node, stress limits
 
 The algorithm maintains both primal and dual feasibility while following a central path toward optimality, typically achieving faster convergence than simplex pivoting.
-
-## License
-
-Based on original work by Robert Vanderbei, Princeton University.
