@@ -1,5 +1,7 @@
 # Primal-Dual Simplex Visualization
 
+Part of [Vanderbei's Java Simulations](https://github.com/pubino/vanderbei-apps) collection.
+
 A Java application for visualizing the primal-dual interior point method applied to structural optimization problems by Professor Robert Vanderbei, Princeton University.
 
 ## Overview
