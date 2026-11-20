@@ -1,12 +1,27 @@
 # Primal-Dual Simplex Visualization
 
+[Run in your browser](https://pubino.github.io/pd-sim/).
+
+The browser port uses the eight original structure files and preserves
+the Java solver's pivot rules and ordered sparse basis updates.
+The diagram shows the perturbed member forces during the search and the
+unperturbed forces at completion. Fast playback advances 200 pivots per
+frame.
+The seed can replay a basis sequence. Step advances one pivot.
+
+Preview with `docker-compose up --build preview` on http://localhost:8000.
+Run the Java comparison, Python checks, and Chromium tests with
+`docker-compose run --build --rm test`. Run the JavaScript checks with
+`docker-compose run --build --rm js-check`.
+
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#pd-sim).
 
-A Java application for visualizing the primal-dual interior point method applied to structural optimization problems by Professor Robert Vanderbei, Princeton University.
+A Java application for visualizing the primal-dual simplex method applied to structural optimization problems by Professor Robert Vanderbei, Princeton University.
 
 ## Overview
 
-This application demonstrates the primal-dual simplex method for solving linear programming problems, specifically applied to truss structure optimization. The visualization shows how the algorithm iteratively finds the optimal structural design by adjusting member strengths using interior point methods.
+This application demonstrates the primal-dual simplex method for solving linear programming problems, specifically applied to truss structure optimization. The visualization shows how the algorithm iteratively finds the optimal structural design by pivoting the truss balance equations.
 
 The primal-dual method simultaneously optimizes:
 - **Primal variables**: Member forces/areas
@@ -100,7 +115,7 @@ pd-sim/
 
 ## Algorithm
 
-The primal-dual interior point method solves the structural optimization LP:
+The primal-dual simplex method solves the structural optimization LP:
 - **Decision variables**: Member cross-sectional areas (strengths)
 - **Objective**: Minimize total material (sum of length × area)
 - **Constraints**: Equilibrium equations at each node, stress limits
